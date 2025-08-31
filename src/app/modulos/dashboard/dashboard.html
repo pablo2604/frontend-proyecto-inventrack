@@ -1,0 +1,137 @@
+<!-- Encabezado -->
+<div class="content-header">
+  <div class="container-fluid">
+    <div class="row mb-2">
+      <div class="col-sm-6">
+        <h1 class="m-0">Dashboard</h1>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+          <li class="breadcrumb-item active">Dashboard v1</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contenido dinámico -->
+<section class="content">
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Usuarios -->
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="info-box bg-primary">
+          <span class="info-box-icon"><i class="fas fa-user"></i></span>
+          <div class="info-box-content">
+            <span class="info-box-text">USUARIOS</span>
+            <span class="info-box-number">4 Registrados</span>
+            <a [routerLink]="['/usuarios']" class="small-box-footer" style="color: white;">
+              Más información <i class="fas fa-arrow-circle-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ventas -->
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="info-box bg-success">
+          <span class="info-box-icon"><i class="fas fa-mobile-alt"></i></span>
+          <div class="info-box-content">
+            <span class="info-box-text">VENTAS</span>
+            <span class="info-box-number">87 Realizadas</span>
+            <a [routerLink]="['/ventas']" class="small-box-footer" style="color: white;">
+              Ver detalles <i class="fas fa-arrow-circle-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Productos -->
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="info-box bg-warning">
+          <span class="info-box-icon"><i class="fas fa-box"></i></span>
+          <div class="info-box-content">
+            <span class="info-box-text">PRODUCTOS</span>
+            <span class="info-box-number">50 Productos</span>
+            <a [routerLink]="['/productos']" class="small-box-footer" style="color: white;">
+              Catálogo de Productos <i class="fas fa-arrow-circle-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proveedores -->
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="info-box bg-danger">
+          <span class="info-box-icon"><i class="fas fa-dolly-flatbed"></i></span>
+          <div class="info-box-content">
+            <span class="info-box-text">PROVEEDORES</span>
+            <span class="info-box-number">15 Registrados</span>
+            <a [routerLink]="['/proveedores']" class="small-box-footer" style="color: white;">
+              Ver proveedores <i class="fas fa-arrow-circle-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stock -->
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="info-box bg-info">
+          <span class="info-box-icon"><i class="fas fa-warehouse"></i></span>
+          <div class="info-box-content">
+            <span class="info-box-text">STOCK</span>
+            <span class="info-box-number">150 Disponibles</span>
+            <a [routerLink]="['/stock']" class="small-box-footer" style="color: white;">
+              Gestionar inventario <i class="fas fa-arrow-circle-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compras -->
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="info-box bg-dark">
+          <span class="info-box-icon"><i class="fas fa-arrow-up"></i></span>
+          <div class="info-box-content">
+            <span class="info-box-text">COMPRAS</span>
+            <span class="info-box-number">25 Realizadas</span>
+            <a [routerLink]="['/compras']" class="small-box-footer" style="color: white;">
+              Historial de compras <i class="fas fa-arrow-circle-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clientes -->
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="info-box" style="background-color: #7bbda0; color: white;">
+          <span class="info-box-icon"><i class="fas fa-users"></i></span>
+          <div class="info-box-content">
+            <span class="info-box-text">CLIENTES</span>
+            <span class="info-box-number">20 Registrados | 3 Nuevos</span>
+            <a [routerLink]="['/clientes']" class="small-box-footer" style="color: white;">
+              Información clientes <i class="fas fa-arrow-circle-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pedidos -->
+      <div class="col-md-3 col-sm-6 col-12">
+        <div class="info-box" style="background-color: #e83e8c; color: white;">
+          <span class="info-box-icon"><i class="fas fa-shopping-cart"></i></span>
+          <div class="info-box-content">
+            <span class="info-box-text">PEDIDOS</span>
+            <span class="info-box-number">28 Confirmados</span>
+            <a [routerLink]="['/pedidos']" class="small-box-footer" style="color: white;">
+              Historial de pedidos <i class="fas fa-arrow-circle-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div> 
+  </div>
+</section>

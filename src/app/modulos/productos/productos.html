@@ -1,0 +1,41 @@
+<div class="container mt-3">
+
+  <h2>Productos</h2>
+
+  <!-- Botón para mostrar/ocultar formulario -->
+  <button class="btn btn-primary mb-2" (click)="toggleFormulario()">
+    {{ mostrarFormulario ? 'Cancelar' : 'Agregar Producto' }}
+  </button>
+
+  <!-- Formulario desplegable -->
+  <div *ngIf="mostrarFormulario" class="mb-3 p-3 border rounded">
+    <input [(ngModel)]="nuevoNombre" class="form-control mb-2" placeholder="Nombre del producto">
+    <input [(ngModel)]="nuevoPrecio" type="number" class="form-control mb-2" placeholder="Precio">
+    <input [(ngModel)]="nuevoStock" type="number" class="form-control mb-2" placeholder="Stock">
+    <button class="btn btn-success" (click)="insertarProducto()">Guardar</button>
+  </div>
+
+  <!-- Tabla de productos -->
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let prod of productos">
+        <td>{{ prod.nombre }}</td>
+        <td>{{ prod.precio }}</td>
+        <td>{{ prod.stock }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-1" (click)="editarProducto(prod)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminarProducto(prod.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

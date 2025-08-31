@@ -1,0 +1,48 @@
+<div class="container mt-3">
+  <button class="btn btn-warning mb-3" (click)="toggleFormulario()">Insertar Widget</button>
+
+  <div *ngIf="mostrarFormulario">
+    <form (ngSubmit)="guardar()">
+      <div class="row mb-2">
+        <div class="col-lg-6">
+          <input type="text" class="form-control" placeholder="Nombre"
+                 [(ngModel)]="widgetActual.nombre" name="nombre" required>
+          <span class="text-danger" *ngIf="!validar_nombre">Nombre obligatorio</span>
+        </div>
+        <div class="col-lg-6">
+          <input type="text" class="form-control" placeholder="Tipo"
+                 [(ngModel)]="widgetActual.tipo" name="tipo">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success">Guardar</button>
+      <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+    </form>
+  </div>
+
+  <hr>
+
+  <table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let w of widgets">
+        <td>{{ w.id_widget }}</td>
+        <td>{{ w.nombre }}</td>
+        <td>{{ w.tipo }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editar(w)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(w.id_widget)">Eliminar</button>
+        </td>
+      </tr>
+      <tr *ngIf="widgets.length === 0">
+        <td colspan="4" class="text-center">No hay widgets registrados</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

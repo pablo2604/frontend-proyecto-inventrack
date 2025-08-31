@@ -1,0 +1,15 @@
+/* Cuando el sidebar está colapsado, lo ocultamos */
+.sidebar-collapse {
+  width: 0 !important;
+  overflow: hidden;
+  transition: width 0.3s;
+}
+
+/* Ajustar el contenido principal si quieres */
+.content-wrapper {
+  transition: margin-left 0.3s;
+}
+
+.sidebar-collapse ~ .content-wrapper {
+  margin-left: 0 !important;
+}

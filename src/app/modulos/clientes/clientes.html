@@ -1,0 +1,60 @@
+<div class="container-fluid mt-3">
+
+  <!-- Formulario de cliente -->
+  <form (ngSubmit)="guardar()">
+    <div class="row mb-2">
+      <div class="col-lg-3">
+        <input type="text" class="form-control" placeholder="Nombre" [(ngModel)]="clienteForm.nombre" name="nombre" required>
+      </div>
+      <div class="col-lg-3">
+        <input type="email" class="form-control" placeholder="Email" [(ngModel)]="clienteForm.email" name="email" required>
+      </div>
+      <div class="col-lg-3">
+        <input type="text" class="form-control" placeholder="Teléfono" [(ngModel)]="clienteForm.telefono" name="telefono">
+      </div>
+      <div class="col-lg-3">
+        <input type="text" class="form-control" placeholder="Dirección" [(ngModel)]="clienteForm.direccion" name="direccion">
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">{{ clienteForm.id_cliente ? 'Actualizar' : 'Guardar' }}</button>
+    <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+  </form>
+
+  <hr>
+
+  <!-- Tabla de clientes -->
+  <table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Dirección</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clientes">
+        <td>{{ c.id_cliente }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>{{ c.direccion }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editar(c)">
+            <i class="fas fa-edit"></i>
+          </button>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(c.id_cliente)">
+            <i class="fas fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="clientes.length === 0">
+        <td colspan="6" class="text-center fst-italic text-muted">No hay clientes registrados</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

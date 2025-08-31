@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  height: 100vh;
+  width: 100%;
+  background: url('../../../assets/img/inventrack-fondo.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+.top-bar {
+  background-color: #1a1a1a;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  img {
+    height: 40px;
+  }
+}
+
+.login-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.login-card-body {
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  background-color: rgba(255,255,255,0.9);
+}
+
+.login-card-body p.login-box-msg {
+  font-weight: bold;
+  text-align: center;
+  color: #000;
+}
+
+.footer {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  color: #000;
+  font-size: 12px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}

@@ -1,0 +1,81 @@
+<div class="container mt-3">
+
+  <h2 class="mb-3">Compras</h2>
+
+  <!-- Botón historial -->
+  <button class="btn btn-outline-primary mb-2" (click)="toggleHistorial()">
+    {{ historialVisible ? 'Ocultar Historial' : 'Mostrar Historial' }}
+  </button>
+
+  <!-- Historial de carritos -->
+  <div *ngIf="historialVisible" class="mb-3">
+    <div class="card shadow-sm mb-2" *ngFor="let producto of productos">
+      <div class="card-header bg-light">
+        <strong>{{ producto.nombre }}</strong>
+      </div>
+      <div class="card-body p-2">
+        <div *ngFor="let carrito of producto.historial_compras" class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded bg-light">
+          <div>
+            <small class="text-muted">{{ carrito.fecha }}</small>
+            <p class="mb-0"><strong>Cantidad:</strong> {{ carrito.cantidad }}</p>
+          </div>
+          <div>
+            <span class="badge bg-success">$ {{ carrito.subtotal | number:'1.2-2' }}</span>
+          </div>
+        </div>
+        <div *ngIf="producto.historial_compras.length === 0" class="text-center text-muted">
+          Sin compras
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selección de proveedor -->
+  <div class="form-group mb-3">
+    <label for="proveedor">Proveedor:</label>
+    <select id="proveedor" class="form-control" [(ngModel)]="idProveedor">
+      <option value="0">-- Selecciona un proveedor --</option>
+      <option *ngFor="let prov of proveedores" [value]="prov.id">{{ prov.nombre }}</option>
+    </select>
+  </div>
+
+  <!-- Lista de productos para agregar al carrito -->
+  <div class="form-group mb-3">
+    <label for="producto">Productos:</label>
+    <select id="producto" class="form-control" [(ngModel)]="productoSeleccionado">
+      <option *ngFor="let prod of productos" [ngValue]="prod">
+        {{ prod.nombre }} - ${{ prod.precio }} (Stock: {{ prod.stock }})
+      </option>
+    </select>
+    <input type="number" class="form-control mt-2" placeholder="Cantidad" #cantidadInput min="1">
+    <button class="btn btn-primary mt-2" (click)="agregarProducto(cantidadInput.valueAsNumber)">
+      Agregar al carrito
+    </button>
+  </div>
+
+  <!-- Carrito lateral -->
+  <div *ngIf="productosCarrito.length > 0" class="card shadow-sm border-primary p-3 mb-3">
+    <h4 class="card-title">Carrito</h4>
+    <table class="table table-sm table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>Producto</th>
+          <th>Cantidad</th>
+          <th>Precio</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of productosCarrito">
+          <td>{{ item.nombre }}</td>
+          <td>{{ item.cantidad }}</td>
+          <td>{{ item.precio | number:'1.2-2' }}</td>
+          <td>{{ (item.precio * item.cantidad) | number:'1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <h5 class="text-end">Total: ${{ totalCarrito | number:'1.2-2' }}</h5>
+    <button class="btn btn-success w-100" (click)="confirmarCompra()">Confirmar Compra</button>
+  </div>
+
+</div>

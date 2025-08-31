@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <h2>Gestión de Usuarios</h2>
+
+  <form (ngSubmit)="guardar()">
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="usuario.nombre" name="nombre" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Correo</label>
+      <input type="email" [(ngModel)]="usuario.correo" name="correo" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Rol</label>
+      <select [(ngModel)]="usuario.rol" name="rol" class="form-control" required>
+        <option value="administrador">Administrador</option>
+        <option value="supervisor">Supervisor</option>
+        <option value="vendedor">Vendedor</option>
+        <option value="bodega">Bodega</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {{ usuario.id ? 'Actualizar' : 'Guardar' }}
+    </button>
+    <button type="button" (click)="resetForm()" class="btn btn-secondary">Cancelar</button>
+  </form>
+
+  <hr>
+
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of usuarios">
+        <td>{{ u.id }}</td>
+        <td>{{ u.nombre }}</td>
+        <td>{{ u.correo }}</td>
+        <td>{{ u.rol }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="editar(u)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(u.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

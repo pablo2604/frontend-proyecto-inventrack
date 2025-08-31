@@ -1,0 +1,67 @@
+// Variables de colores
+$color-hover: #f1f1f1;
+$shadow-default: 0 2px 8px rgba(0,0,0,0.1);
+$shadow-hover: 0 4px 15px rgba(0,0,0,0.2);
+$border-radius: 0.5rem;
+
+// Animación para formulario
+.animate__animated {
+  animation-duration: 0.5s;
+}
+
+// Card del formulario
+.card {
+  border-radius: $border-radius;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+// Tabla
+.table-responsive {
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: $shadow-default;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-hover;
+  }
+
+  table {
+    tbody {
+      tr {
+        &:hover {
+          background-color: $color-hover;
+          transition: background-color 0.3s;
+        }
+
+        td, th {
+          vertical-align: middle;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+// Badges de estado
+.badge {
+  &.bg-success {
+    background-color: #28a745 !important;
+  }
+  &.bg-danger {
+    background-color: #dc3545 !important;
+  }
+}
+
+// Botones con íconos
+.btn {
+  i {
+    margin-right: 0.3rem;
+  }
+}

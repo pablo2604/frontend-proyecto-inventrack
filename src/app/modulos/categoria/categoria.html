@@ -1,0 +1,84 @@
+<div class="container mt-4">
+
+  <!-- Botón Insertar -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Gestión de Categorías</h3>
+    <button class="btn btn-warning" (click)="toggleFormulario()">
+      <i class="fas fa-plus-circle"></i>
+      {{ categoriaEditar ? 'Editar Categoría' : 'Agregar Categoría' }}
+    </button>
+  </div>
+
+  <!-- Formulario con animación -->
+  <div *ngIf="mostrarFormulario" class="card p-3 mb-4 shadow-sm animate__animated animate__fadeIn">
+    <form (ngSubmit)="categoriaEditar ? guardarEdicion() : insertar()">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Nombre</label>
+          <input type="text" class="form-control" placeholder="Nombre"
+                 [(ngModel)]="nuevaCategoria.nombre" name="nombre" required>
+          <small class="text-danger" *ngIf="!validar_nombre">Inserta un nombre válido</small>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Descripción</label>
+          <input type="text" class="form-control" placeholder="Descripción"
+                 [(ngModel)]="nuevaCategoria.descripcion" name="descripcion">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Estado</label>
+          <select class="form-select" [(ngModel)]="nuevaCategoria.estado" name="estado">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-3 text-end">
+        <button type="submit" class="btn btn-success">
+          <i class="fas fa-save"></i>
+          {{ categoriaEditar ? 'Guardar Cambios' : 'Guardar Categoría' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Tabla interactiva -->
+  <div class="table-responsive shadow-sm">
+    <table class="table table-hover align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Fecha creación</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of categorias">
+          <td>{{ item.id_categoria }}</td>
+          <td>{{ item.nombre }}</td>
+          <td>{{ item.descripcion || '---' }}</td>
+          <td>{{ item.fecha_creacion || '---' }}</td>
+          <td>
+            <span class="badge" [ngClass]="{'bg-success': item.estado==='Activo','bg-danger': item.estado==='Inactivo'}">
+              {{ item.estado }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-primary me-1" (click)="editar(item)">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="eliminar(item)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="categorias.length === 0">
+          <td colspan="6" class="text-center">No hay categorías registradas</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

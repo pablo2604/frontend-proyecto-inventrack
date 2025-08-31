@@ -1,0 +1,56 @@
+<div class="container mt-4">
+  <h2>Gestión de Proveedores</h2>
+
+  <div class="mb-3">
+    <input type="text" [(ngModel)]="filtroNombre" (input)="filtrar()"
+           placeholder="Filtrar por nombre..." class="form-control">
+  </div>
+
+  <form (ngSubmit)="guardar()">
+    <div class="mb-3">
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="proveedor.nombre" name="nombre" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Contactos</label>
+      <input type="text" [(ngModel)]="proveedor.contactos" name="contactos" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Dirección</label>
+      <input type="text" [(ngModel)]="proveedor.direccion" name="direccion" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {{ proveedor.id ? 'Actualizar' : 'Guardar' }}
+    </button>
+    <button type="button" (click)="resetForm()" class="btn btn-secondary">Cancelar</button>
+  </form>
+
+  <hr>
+
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Contactos</th>
+        <th>Dirección</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of proveedores">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.contactos }}</td>
+        <td>{{ p.direccion }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="editar(p)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(p.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,15 @@
+.carrito-lateral {
+  position: fixed;
+  top: 70px;
+  right: -320px;
+  width: 320px;
+  background: #f8f9fa;
+  border-left: 1px solid #ccc;
+  padding: 15px;
+  transition: right 0.3s;
+  z-index: 1000;
+}
+
+.carrito-lateral.visible {
+  right: 0;
+}

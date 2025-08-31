@@ -1,0 +1,69 @@
+<div class="container mt-4">
+  <h2>Gestión de Ventas</h2>
+
+  <form (ngSubmit)="guardar()">
+    <div class="mb-3">
+      <label>Producto (ID)</label>
+      <input type="number" [(ngModel)]="venta.producto_id" name="producto_id" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Usuario (ID)</label>
+      <input type="number" [(ngModel)]="venta.usuario_id" name="usuario_id" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Fecha</label>
+      <input type="datetime-local" [(ngModel)]="venta.fecha" name="fecha" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Cantidad</label>
+      <input type="number" [(ngModel)]="venta.cantidad" name="cantidad" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Total</label>
+      <input type="number" [(ngModel)]="venta.total" name="total" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {{ venta.id ? 'Actualizar' : 'Guardar' }}
+    </button>
+    <button type="button" (click)="resetForm()" class="btn btn-secondary">Cancelar</button>
+  </form>
+
+  <hr>
+
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>Usuario</th>
+        <th>Fecha</th>
+        <th>Cantidad</th>
+        <th>Total</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of ventas">
+        <td>{{ v.id }}</td>
+        <td>{{ v.producto_id }}</td>
+        <td>{{ v.usuario_id }}</td>
+        <td>{{ v.fecha }}</td>
+        <td>{{ v.cantidad }}</td>
+        <td>{{ v.total }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="editar(v)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(v.id)">Eliminar</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="ventas.length === 0">
+        <td colspan="7" class="text-center text-muted fst-italic">No hay ventas registradas</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
